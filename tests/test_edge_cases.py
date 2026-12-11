@@ -1,5 +1,6 @@
 import json
 import os
+import stat
 import subprocess
 import sys
 import tempfile
@@ -8,6 +9,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from dirguard.engine import (
+    describe_special,
     diff_manifests,
     format_report,
     hash_file,
@@ -26,6 +28,12 @@ def check(name, condition, detail=""):
     else:
         print(f"FAIL: {name} {detail}")
         FAILURES.append(name)
+
+
+def test_describe_special():
+    check("directory mode described", describe_special(stat.S_IFDIR | 0o755) == "directory")
+    check("symlink mode described", describe_special(stat.S_IFLNK | 0o777) == "symlink")
+    check("unknown mode stays unknown", describe_special(0) == "unknown")
 
 
 def test_empty_directory():

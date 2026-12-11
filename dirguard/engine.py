@@ -17,6 +17,8 @@ SPECIAL_KINDS = (
     (stat.S_ISSOCK, "socket"),
     (stat.S_ISCHR, "char_device"),
     (stat.S_ISBLK, "block_device"),
+    (stat.S_ISDIR, "directory"),
+    (stat.S_ISLNK, "symlink"),
 )
 
 
@@ -75,7 +77,7 @@ def scan_directory(root_dir, algorithm="sha256", patterns=None, follow_symlinks=
     # to skip rehashing. When a file's size and mtime exactly match its
     # baseline entry the old hash is reused instead of recomputed: on a tree
     # of any real size this is where nearly all the time goes. A baseline
-    # written with a different algorithm is ignored outright, since its
+
     # hashes are not comparable to the ones being produced now. This is a
     # performance shortcut for generating a fresh manifest from a trusted
     # baseline, not a security check: verify_directory never passes one and
